@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>to-do list</title>
+</head>
+
+<body>
+  <div class="container">
+    <header class="main-header">
+      <h1 class="title">TO-DO LIST</h1>
+      <form class="todo-form">
+        <input type="text" placeholder="Add a new task..." required>
+
+        <div class="priority-select-wrapper">
+          <select class="priority-select">
+            <option value="medium">Normal</option>
+            <option value="high">High Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+
+        <button type="submit">
+          <i class="fas fa-plus"></i> Add
+        </button>
+      </form>
+    </header>
+    <div class="layout">
+      <main class="main-content">
+        <aside class="sidebar">
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" maxlength="20">
+          </div>
+          <nav>
+            <ul>
+              <li class="list-task"><i class="fas fa-list-ul"></i> All Tasks <span>0</span></li>
+              <li class="list-task"><i class="fas fa-clock"></i> Pending <span>0</span></li>
+              <li class="list-task"><i class="fas fa-check-square"></i> Completed <span>0</span></li>
+              <li class="priority-list"><i class="fas fa-comment-alt"></i> Low <span>0</span></li>
+              <li class="priority-list"><i class="fas fa-flag"></i> High Priority <span>0</span></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <section class="tasks-section">
+          <header class="tasks-header">
+            <p>
+              You have 0 pending tasks out 0 total
+            </p>
+          </header>
+          <div id="task-list">
+
+            <article class="task-card priority-high completed">
+              <span class="badge">High</span>
+
+              <div class="task-content">
+                <h3>Prepare Q4 Report</h3>
+
+                <div class="input-container">
+                  <div class="complete-btn" title="Complete task">
+                    <i class="fas fa-check"></i>
+                  </div>
+
+                  <input type="text" class="subtask-input" placeholder="Add details or subtasks...">
+
+                  <div class="task-actions">
+                    <button class="action-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="action-btn" title="Time"><i class="far fa-clock"></i></button>
+                    <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+
+                <ul class="subtasks-list">
+                  <li class="subtask-item">
+                    <div class="subtask-text">
+                      <i class="fas fa-level-up-alt fa-rotate-90"></i>
+                      <span>Revisar métricas de ventas</span>
+                    </div>
+                    <button class="delete-subtask" title="Eliminar subtarea">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </li>
+                  <li class="subtask-item">
+                    <div class="subtask-text">
+                      <i class="fas fa-level-up-alt fa-rotate-90"></i>
+                      <span>Anotar como seran ahora las metricas para el trabajo y que sea mudificable y transversal</span>
+                    </div>
+                    <button class="delete-subtask" title="Eliminar subtarea">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="drag-handle" title="Drag to reorder">⠿</div>
+            </article>
+
+            <article class="task-card priority-medium">
+              <span class="badge">Medium</span>
+
+              <div class="task-content">
+                <h3>Study for the exam</h3>
+
+                <div class="input-container">
+                  <div class="complete-btn" title="Complete task">
+                    <i class="fas fa-check"></i>
+                  </div>
+
+                  <input type="text" class="subtask-input" placeholder="Add details or subtasks...">
+
+                  <div class="task-actions">
+                    <button class="action-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="action-btn" title="Time"><i class="far fa-clock"></i></button>
+                    <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+
+                <ul class="subtasks-list">
+                </ul>
+              </div>
+              <div class="drag-handle" title="Drag to reorder">⠿</div>
+            </article>
+
+            <article class="task-card priority-low completed">
+              <span class="badge">Low</span>
+
+              <div class="task-content">
+                <h3>Prepare the exposition</h3>
+
+                <div class="input-container">
+                  <div class="complete-btn" title="Complete task">
+                    <i class="fas fa-check"></i>
+                  </div>
+
+                  <input type="text" class="subtask-input" placeholder="Add details or subtasks...">
+
+                  <div class="task-actions">
+                    <button class="action-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="action-btn" title="Time"><i class="far fa-clock"></i></button>
+                    <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+
+                <ul class="subtasks-list">
+                  <li class="subtask-item">
+                    <div class="subtask-text">
+                      <i class="fas fa-level-up-alt fa-rotate-90"></i>
+                      <span>Crear las diapositivas</span>
+                    </div>
+                    <button class="delete-subtask" title="Eliminar subtarea">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="drag-handle" title="Drag to reorder">⠿</div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="task-footer">
+        <span class="sort-label">Sort by:</span>
+        <button type="button">Date</button>
+        <button type="button">Priority</button>
+      </div>
+      <div class="help-icon" title="Help">?</div>
+    </footer>
+  </div>
+</body>
+</html>
