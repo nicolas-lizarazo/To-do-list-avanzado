@@ -106,7 +106,7 @@ body {
             color: #555;
             cursor: pointer;
             outline: none;
-            width: 140px;
+            width: 150px;
 
             @media (max-width: 768px) {
               width: 100%;

@@ -1,6 +1,73 @@
+'use strict';
 
+const tasks = [];
+const taskInput = document.getElementById('task-input');
+const prioritySelect = document.getElementById('priority-select');
+const btnAdd = document.getElementById('btn-add');
+const taskList = document.getElementById('task-list');
 
+btnAdd.addEventListener('click', (e) => {
+    e.preventDefault()
+    addTask();
+})
 
+const createTask = (id, text, selection, category, complete) => {
+    return {
+        id: id,
+        text: text,
+        selection: selection,
+        category: category,
+        complete: complete,
+    }
+}
+
+const addTask = () => {
+    const text = taskInput.value;
+    const selection = prioritySelect.value;
+    const category = selection.replace('priority-', '');
+    const id = crypto.randomUUID();
+    const newTask = createTask(id, text, selection, category);
+    tasks.push(newTask);
+    updateTasks();
+}
+
+const generateTask = (task) => {
+    return `<article class="task-card ${task.selection}" data-id="${task.id}">
+              <span class="badge">${task.category}</span>
+
+              <div class="task-content">
+                <h3>${task.text}</h3>
+
+                <div class="input-container">
+                  <div class="complete-btn" title="Complete task">
+                    <i class="fas fa-check"></i>
+                  </div>
+
+                  <input type="text" class="subtask-input" placeholder="Add details or subtasks...">
+
+                  <div class="task-actions">
+                    <button class="action-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
+                    <button class="action-btn" title="Time"><i class="far fa-clock"></i></button>
+                    <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+
+                <ul class="subtasks-list">
+                </ul>
+              </div>
+              <div class="drag-handle" title="Drag to reorder">⠿</div>
+            </article>`
+}
+
+const updateTasks = () => {
+    let htmlStructureTask = '';
+    tasks.forEach(task => {
+        htmlStructureTask += generateTask(task);
+    });
+    taskList.innerHTML = htmlStructureTask;
+}
+
+// task.dataset.id
 
 
 

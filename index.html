@@ -14,18 +14,18 @@
     <header class="main-header">
       <h1 class="title">TO-DO LIST</h1>
       <form class="todo-form">
-        <input type="text" placeholder="Add a new task..." required>
+        <input type="text" placeholder="Add a new task..." id="task-input" required>
 
         <div class="priority-select-wrapper">
-          <select class="priority-select">
-            <option value="medium">Normal</option>
-            <option value="high">High Priority</option>
-            <option value="low">Low Priority</option>
+          <select class="priority-select" id="priority-select">
+            <option value="priority-low">Low Priority</option>
+            <option value="priority-medium">Medium Priority</option>
+            <option value="priority-high">High Priority</option>
           </select>
           <i class="fas fa-chevron-down"></i>
         </div>
 
-        <button type="submit">
+        <button type="submit" id="btn-add">
           <i class="fas fa-plus"></i> Add
         </button>
       </form>
@@ -174,5 +174,6 @@
       <div class="help-icon" title="Help">?</div>
     </footer>
   </div>
+  <script src="js/to_do_list.js"></script>
 </body>
 </html>
