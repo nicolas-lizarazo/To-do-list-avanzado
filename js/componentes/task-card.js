@@ -1,0 +1,1 @@
+// Contains the HTML template (your generateTask function)
