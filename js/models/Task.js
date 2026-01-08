@@ -1,5 +1,3 @@
-// The Class or Factory function for your data
-
 export class Task {
     constructor(text, prioritySelection) {
         id: crypto.randomUUID();
