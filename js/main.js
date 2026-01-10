@@ -24,11 +24,6 @@ const createTask = (id, text, selection, category, complete = false) => {
 }
 
 const addTask = () => {
-    const text = taskInput.value;
-    const selection = prioritySelect.value;
-    const category = selection.replace('priority-', '');
-    const id = crypto.randomUUID();
-    const newTask = createTask(id, text, selection, category);
     tasks.push(newTask);
     updateTasks();
 }
