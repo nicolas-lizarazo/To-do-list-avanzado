@@ -1,70 +1,143 @@
 'use strict';
 
-// Entry point: initializes the app and global listeners
+import { Task } from "./models/task.js";
+import * as taskHandler from "./controllers/taskHandler.js";
+import * as render from "./controllers/render.js";
 
-const tasks = [];
 const taskInput = document.getElementById('task-input');
 const prioritySelect = document.getElementById('priority-select');
 const btnAdd = document.getElementById('btn-add');
-const taskList = document.getElementById('task-list');
+const containerTaskList = document.getElementById('task-list');
 
-btnAdd.addEventListener('click', (e) => {
-    e.preventDefault()
-    addTask();
+const updateScreen = () => {
+  const tasks = taskHandler.getTasks();
+  render.renderTasks( tasks, containerTaskList );
+  render.updateContents( tasks );
+}
+
+taskHandler.loadTasks();
+updateScreen();
+
+btnAdd.addEventListener( "click", (e) => {
+  e.preventDefault();
+  if ( !taskInput.value.trim() ) return;
+  const newTask = createTask();
+  taskHandler.addTask( newTask );
+  const tasks = taskHandler.getTasks();
+  render.renderTasks( tasks, containerTaskList );
+  render.updateContents( tasks );
 })
 
-const createTask = (id, text, selection, category, complete = false) => {
-    return {
-        id: id,
-        text: text,
-        selection: selection,
-        category: category,
-        complete: complete,
-    }
+const createTask = () => {
+  return new Task(taskInput.value, prioritySelect.value);
 }
 
-const addTask = () => {
-    tasks.push(newTask);
-    updateTasks();
-}
+containerTaskList.addEventListener("click", ( e ) => {
+  
+});
 
-const updateComplete = () => {
 
-}
 
-const verify
 
-const generateTask = (task) => {
-    return `<article class="task-card ${task.selection}" data-id="${task.id}">
-              <span class="badge">${task.category}</span>
 
-              <div class="task-content">
-                <h3>${task.text}</h3>
 
-                <div class="input-container">
-                  <div class="complete-btn" title="Complete task">
-                    <i class="fas fa-check"></i>
-                  </div>
 
-                  <input type="text" class="subtask-input" placeholder="Add details or subtasks...">
 
-                  <div class="task-actions">
-                    <button class="action-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
-                    <button class="action-btn" title="Time"><i class="far fa-clock"></i></button>
-                    <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
-                  </div>
-                </div>
 
-                <ul class="subtasks-list">
-                </ul>
-              </div>
-              <div class="drag-handle" title="Drag to reorder">⠿</div>
-            </article>`
-}
 
-const updateTasks = () => {
-    taskList.innerHtml = tasks.map(task => generateTask(task).join(''));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Entry point: initializes the app and global listeners
+
+// const tasks = [];
+// const taskInput = document.getElementById('task-input');
+// const prioritySelect = document.getElementById('priority-select');
+// const btnAdd = document.getElementById('btn-add');
+// const taskList = document.getElementById('task-list');
+
+// btnAdd.addEventListener('click', (e) => {
+//     e.preventDefault()
+//     addTask();
+// })
+
+// const createTask = (id, text, selection, category, complete = false) => {
+//     return {
+//         id: id,
+//         text: text,
+//         selection: selection,
+//         category: category,
+//         complete: complete,
+//     }
+// }
+
+// const addTask = () => {
+//     tasks.push(newTask);
+//     updateTasks();
+// }
+
+// const updateComplete = () => {
+
+// }
+
+// const verify
+
+// const generateTask = (task) => {
+//     return `<article class="task-card ${task.selection}" data-id="${task.id}">
+//               <span class="badge">${task.category}</span>
+
+//               <div class="task-content">
+//                 <h3>${task.text}</h3>
+
+//                 <div class="input-container">
+//                   <div class="complete-btn" title="Complete task">
+//                     <i class="fas fa-check"></i>
+//                   </div>
+
+//                   <input type="text" class="subtask-input" placeholder="Add details or subtasks...">
+
+//                   <div class="task-actions">
+//                     <button class="action-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
+//                     <button class="action-btn" title="Time"><i class="far fa-clock"></i></button>
+//                     <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+//                   </div>
+//                 </div>
+
+//                 <ul class="subtasks-list">
+//                 </ul>
+//               </div>
+//               <div class="drag-handle" title="Drag to reorder">⠿</div>
+//             </article>`
+// }
+
+// const updateTasks = () => {
+//     taskList.innerHtml = tasks.map(task => generateTask(task).join(''));
+// }
 
 // task.dataset.id
 
